@@ -1,5 +1,5 @@
 settings:
-  title: 'Status Page'
+  title: 'Webzein Status'
   url: 'https://status.webzein.gr' # used for Slack messages
   logo: logo-192x192.png # image in ./public/ folder
   daysInHistogram: 90 # number of days you want to display in histogram
@@ -58,14 +58,6 @@ monitors:
     name: www.apeiro.gr
     description: 'Apeiro science news project site.' # default=empty
     url: 'https://www.apeiro.gr' # URL to fetch
-    method: GET # default=GET
-    expectStatus: 200 # operational status, default=200
-    followRedirect: false # should fetch follow redirects, default=false
-
-  - id: www-mytaper-gr # unique identifier
-    name: www.mytaper.gr
-    description: 'Tupperware science news project site.' # default=empty
-    url: 'https://www.mytaper.gr/' # URL to fetch
     method: GET # default=GET
     expectStatus: 200 # operational status, default=200
     followRedirect: false # should fetch follow redirects, default=false
@@ -139,3 +131,30 @@ monitors:
     expectStatus: 200 # operational status, default=200
     followRedirect: false # should fetch follow redirects, default=false
 
+  - id: www-teslanews-gr
+    name: www.teslanews.gr
+    description: 'Greek Tesla and Musk companies news.'
+    url: 'https://www.teslanews.gr/'
+    method: GET
+    expectStatus: 200
+
+  - id: www-sxolinux-gr
+    name: www.sxolinux.gr
+    description: 'Linux for schools project site.'
+    url: 'https://www.sxolinux.gr/'
+    method: GET
+    expectStatus: 200
+
+  - id: kaoussis-gr
+    name: kaoussis.gr
+    description: 'Client project site.'
+    url: 'https://kaoussis.gr/'
+    method: GET
+    expectStatus: 200
+
+  - id: cmyk3-com
+    name: cmyk3.com
+    description: 'Browser game.'
+    url: 'https://cmyk3.com/'
+    method: GET
+    expectStatus: 200
