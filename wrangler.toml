@@ -1,4 +1,4 @@
-name = "status"
+name = "status-production"
 main = "./worker/script.js"
 workers_dev = true
 compatibility_date = "2022-07-10"
@@ -9,6 +9,7 @@ crons = ["*/2 * * * *"]
 [site]
 bucket = "out"
 
+# The worker is called status-production because the first (Wrangler 1, env.production) deploy created it under that name and status.webzein.gr is routed to it.
 # The KV namespace binding is appended by the deploy workflow (see .github/workflows/deploy.yml):
 #[[kv_namespaces]]
 #binding = "KV_STATUS_PAGE"
