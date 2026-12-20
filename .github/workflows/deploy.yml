@@ -39,8 +39,10 @@ jobs:
           node-version: 20
       - name: Create or find the KV namespace
         run: |
-          npx --yes wrangler@3 kv:namespace create KV_STATUS_PAGE || true
-          KV_NAMESPACE_ID=$(npx --yes wrangler@3 kv:namespace list | node -e "const l=JSON.parse(require('fs').readFileSync(0,'utf8'));const k=l.find(n=>n.title.includes('KV_STATUS_PAGE'));if(!k){process.exit(1)};console.log(k.id)")
+          npx --yes wrangler@3 kv:namespace create KV_STATUS_PAGE || echo "Create failed (it probably exists already), looking it up."
+          npx --yes wrangler@3 kv:namespace list > kv-list.txt 2> kv-list.err || { cat kv-list.txt kv-list.err; exit 1; }
+          # Wrangler may print a banner around the JSON, so cut out the array.
+          KV_NAMESPACE_ID=$(node -e "const t=require('fs').readFileSync('kv-list.txt','utf8');const a=t.slice(t.indexOf('['),t.lastIndexOf(']')+1);const k=JSON.parse(a).find(n=>n.title.includes('KV_STATUS_PAGE'));if(!k){console.error('No KV_STATUS_PAGE namespace found');process.exit(1)};console.log(k.id)") || { cat kv-list.txt kv-list.err; exit 1; }
           echo "KV_NAMESPACE_ID=${KV_NAMESPACE_ID}" >> "$GITHUB_ENV"
           printf '\n[[kv_namespaces]]\nbinding = "KV_STATUS_PAGE"\nid = "%s"\n' "${KV_NAMESPACE_ID}" >> wrangler.toml
       - name: Deploy
