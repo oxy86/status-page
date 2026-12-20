@@ -19,7 +19,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # The Flareact 0.10 / webpack 4 build needs an old Node and the legacy OpenSSL provider.
+      # The Flareact 0.10 / webpack 4 build needs an old Node (16; it has no legacy OpenSSL flag and does not need one).
       - uses: actions/setup-node@v4
         with:
           node-version: 16
@@ -28,7 +28,6 @@ jobs:
       - name: Build client and worker bundles
         env:
           NODE_ENV: production
-          NODE_OPTIONS: --openssl-legacy-provider
         run: |
           yarn build
           npx webpack --config node_modules/flareact/webpack.js --mode production --output-path worker --output-filename script.js
